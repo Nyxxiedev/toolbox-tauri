@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Toolbox</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <a class="brand" href="#/home" id="brandLink" aria-label="Toolbox home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="30" height="30">
+              <rect x="9" y="26" width="46" height="28" rx="6" fill="#f5a524" />
+              <rect x="9" y="26" width="46" height="9" rx="4.5" fill="#ffc04d" />
+              <rect x="9" y="33" width="46" height="2.4" fill="#c27d0e" />
+              <rect x="27" y="30" width="10" height="9" rx="2.5" fill="#1a1d2b" />
+              <rect x="29.5" y="33" width="5" height="3.2" rx="1.4" fill="#f5a524" />
+              <path d="M21 26v-4a5 5 0 0 1 5-5h12a5 5 0 0 1 5 5v4" fill="none" stroke="#f5a524" stroke-width="4.5" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Toolbox</span>
+            <span class="brand-sub">small tools, one home</span>
+          </span>
+        </a>
+
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <input id="toolSearch" type="search" placeholder="Find a tool" autocomplete="off" spellcheck="false" aria-label="Search tools" />
+          <kbd class="kbd search-kbd">Ctrl K</kbd>
+        </div>
+
+        <nav id="nav" class="nav" aria-label="Tools"></nav>
+
+        <div class="sidebar-foot">
+          <button id="openSettings" class="nav-item settings-nav" type="button" aria-label="Customize Toolbox">⚙<span>Customize</span></button>
+          <div id="statusPills" class="status-pills" aria-live="polite"></div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="topbar-title">
+            <h1 id="pageTitle">Home</h1>
+            <p id="pageSubtitle"></p>
+          </div>
+          <div id="topActions" class="top-actions"></div>
+        </header>
+        <section id="view" class="view" tabindex="-1"></section>
+      </main>
+    </div>
+
+    <div id="jobPanel" class="job-panel hidden" role="status" aria-live="polite">
+      <div class="job-head">
+        <span id="jobLabel" class="job-label">Working…</span>
+        <span id="jobPct" class="job-pct"></span>
+      </div>
+      <div class="progress"><i id="jobBar"></i></div>
+      <div id="jobMsg" class="job-msg"></div>
+    </div>
+
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+
+    <div id="palette" class="palette-overlay hidden" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-box">
+        <div class="palette-input-wrap">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+            <path d="m20 20-3.6-3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <input id="paletteInput" type="text" placeholder="Jump to a tool…" autocomplete="off" spellcheck="false" aria-label="Search tools" />
+          <kbd class="kbd">Esc</kbd>
+        </div>
+        <div id="paletteList" class="palette-list" role="listbox"></div>
+      </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

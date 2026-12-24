@@ -1,0 +1,28 @@
+[package]
+name = "toolbox"
+version = "0.1.0"
+edition = "2021"
+description = "Toolbox - a lightweight personal desktop toolkit"
+authors = ["Toolbox"]
+default-run = "toolbox"
+
+[lib]
+name = "toolbox_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "toolbox"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toolbox-core = { path = "../crates/toolbox-core" }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp", "gif"] }
+base64 = "0.22"
+arboard = { version = "3", default-features = false, features = ["image-data"] }

@@ -1,0 +1,10 @@
+{
+  "name": "toolbox-tauri",
+  "version": "0.1.0",
+  "private": true,
+  "description": "npm shortcuts for the Rust and Tauri Toolbox app",
+  "scripts": {
+    "dev": "cargo tauri dev",
+    "build": "cargo tauri build"
+  }
+}
