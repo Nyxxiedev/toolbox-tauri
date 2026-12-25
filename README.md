@@ -1,6 +1,6 @@
 # Toolbox (Tauri)
 
-A lightweight, multiplatform desktop toolkit: 19 small tools in one window, built with **Rust + Tauri v2** and a dependency-free vanilla JS/CSS interface. Nothing runs in the cloud except the explicit network tools (YouTube downloads and Speed Test).
+A lightweight, multiplatform desktop toolkit: 20 small tools in one window, built with **Rust + Tauri v2** and a dependency-free vanilla JS/CSS interface. Nothing runs in the cloud except the explicit network tools (YouTube downloads and Speed Test).
 
 The original Python/PySide6 app lives one directory up and is untouched.
 
@@ -17,7 +17,7 @@ npm run build                                      # produce installers in targe
 
 The npm scripts are shortcuts to the Tauri CLI; the interface is still plain HTML, CSS and JavaScript with no npm dependencies or frontend build step.
 
-GitHub Actions builds Windows MSI/NSIS installers and Linux `.deb`, `.rpm`, and AppImage packages on pushes and pull requests. Push a version tag such as `v0.2.0` to create a GitHub Release with all five package formats attached.
+GitHub Actions builds Windows MSI/NSIS installers and Linux `.deb`, `.rpm`, and AppImage packages on pushes and pull requests. Bump the app version in `src-tauri/tauri.conf.json` and `src-tauri/Cargo.toml`, then push a matching version tag such as `v0.2.0` to create a GitHub Release with all five package formats attached.
 
 ### Platform prerequisites (Tauri v2)
 

@@ -11,14 +11,17 @@ Port the existing Python/PySide6 "Toolbox" (`/run/media/nox/coding  pt2/Tools`) 
 - **All 20 core modules implemented** by subagents (each owns its files only):
   - `archive`, `audioclean`, `bgremove`, `convert` (1637 lines), `crypto`, `effects` (1019 lines), `ffmpeg`, `gifmaker`, `palette`, `passwords`, `pdf` (1778 lines), `qr`, `random`, `rename`, `screencap`, `speedtest`, `stream`, `texttools`, `units`, `voice`, `youtube`.
 - Icons generated via `scripts/gen_icons.py` into `src-tauri/icons/`.
-- Frontend shell complete, no Node build step: `ui/index.html`, `ui/styles.css` (dark "midnight workbench" theme), `ui/registry.js` (19 tools × 4 groups), `ui/util.js`, `ui/app.js` (routing, Ctrl+K palette, search, drag-drop, job panel, toasts).
-- Pages: `ui/pages/home.js`, `media.js`, `image.js`, `data.js`, `system.js` — all `node --check` clean.
-- `src-tauri/src/main.rs` (windows_subsystem attr + `toolbox_lib::run()`), `src-tauri/src/lib.rs` with ~50 `#[tauri::command]` handlers covering every tool, dialog plugin, clipboard (arboard), image previews, OS open.
+- Frontend shell complete, no frontend dependency build step: `ui/index.html`, `ui/styles.css` (customizable light/dark themes), `ui/registry.js` (20 tools × 4 groups), `ui/util.js`, `ui/app.js` (routing, Ctrl+K palette, search, drag-drop, job panel, toasts).
+- Pages: `ui/pages/home.js`, `media.js`, `image.js`, `data.js`, `devtools.js`, `preferences.js`, `system.js` — JavaScript syntax checks clean.
+- `src-tauri/src/main.rs` (windows_subsystem attr + `toolbox_lib::run()`), `src-tauri/src/lib.rs` with command handlers covering every tool, including the cross-platform Python Runner.
 - `tauri.conf.json`, `capabilities/default.json`, `build.rs`.
 - `toolbox-tauri/README.md` written (build instructions, prereqs, tool list, scope notes).
+- Python Runner runs a selected `.py` script with arguments and captures stdout/stderr. It uses `python3`/`python` on Linux and macOS, `py -3`/`python` on Windows, or `TOOLBOX_PYTHON` when set.
+- GitHub Actions builds Windows MSI/NSIS and Linux deb/rpm/AppImage packages. Pushing a `v*` tag creates a GitHub Release and attaches all generated installers.
+- GitHub repository: `https://github.com/Nyxxiedev/toolbox-tauri` (private).
 
 ### ⚠️ Test status
-`cargo test -p toolbox-core`: **118 passed, 5 failed, 1 ignored.**
+`cargo test -p toolbox-core`: **119 passed, 4 failed, 1 ignored** at last run. The CSV empty-cell and PDF space-encoding issues were fixed after that run; rerun to refresh this status.
 
 Failures (all in modules converted by Agent A, likely test/expectation mismatches rather than runtime bugs — not yet investigated):
 - `convert::tests::data_csv_type_inference`
@@ -28,8 +31,7 @@ Failures (all in modules converted by Agent A, likely test/expectation mismatche
 - `pdf::tests::plain_text_pdf_wraps_and_escapes`
 
 ### 🚫 Cannot verify here
-- `cargo check -p toolbox` / `cargo tauri build` fail: missing `gdk-3.0` / webkit2gtk/gtk dev packages, no sudo. Expected. Write Tauri code against known v2 APIs; verify target machine has WebKitGTK/GTK dev libs.
-- No git repo in the working directory; nothing committed.
+- `cargo check -p toolbox` succeeds on the Fedora machine after Tauri system dependencies were installed. A packaged `cargo tauri build` has not yet been run locally.
 
 ## Next steps (in order)
 
@@ -47,7 +49,7 @@ Failures (all in modules converted by Agent A, likely test/expectation mismatche
 - Long functions take `progress: Option<&mut dyn FnMut(f64, &str)>`.
 
 ### Tauri commands (in `src-tauri/src/lib.rs`)
-`tool_status`, `pick_files`, `pick_folder`, `pick_save`, `open_path`, `copy_text`, `read_text_file`, `write_text_file`, `get_config`, `set_config`, `open_image`, `convert_spec`, `convert_collect_folder`, `convert_batch`, `effects_meta`, `effects_preview`, `effects_save`, `effects_batch`, `qr_make`, `bg_auto_color`, `bg_preview`, `bg_save`, `palette_extract`, `gif_images`, `gif_video`, `voice_presets`, `voice_convert`, `audioclean_targets`, `audioclean_run`, `rename_plan`, `rename_apply`, `archive_create`, `archive_list`, `archive_extract`, `text_ops`, `text_transform`, `text_replace`, `text_count`, `units_categories`, `unit_convert`, `unit_format`, `hash_algorithms`, `password_generate`, `password_passphrase`, `password_strength`, `hash_text`, `hash_file`, `checksum_verify`, `crypto_encrypt_text`, `crypto_decrypt_text`, `crypto_encrypt_file`, `crypto_decrypt_file`, `crypto_keypair`, `crypto_sign`, `crypto_verify`, `crypto_random_token`, `random_pick`, `random_shuffle`, `random_coin`, `random_dice`, `youtube_info`, `youtube_download`, `stream_default_setup`, `stream_obs_info`, `stream_build_plan`, `stream_execute`, `speedtest_run`, `capture_screen`.
+`tool_status`, `pick_files`, `pick_folder`, `pick_save`, `open_path`, `copy_text`, `read_text_file`, `write_text_file`, `get_config`, `set_config`, `open_image`, `convert_spec`, `convert_collect_folder`, `convert_batch`, `effects_meta`, `effects_preview`, `effects_save`, `effects_batch`, `qr_make`, `bg_auto_color`, `bg_preview`, `bg_save`, `palette_extract`, `gif_images`, `gif_video`, `voice_presets`, `voice_convert`, `audioclean_targets`, `audioclean_run`, `rename_plan`, `rename_apply`, `archive_create`, `archive_list`, `archive_extract`, `text_ops`, `run_python_file`, `text_transform`, `text_replace`, `text_count`, `units_categories`, `unit_convert`, `unit_format`, `hash_algorithms`, `password_generate`, `password_passphrase`, `password_strength`, `hash_text`, `hash_file`, `checksum_verify`, `crypto_encrypt_text`, `crypto_decrypt_text`, `crypto_encrypt_file`, `crypto_decrypt_file`, `crypto_keypair`, `crypto_sign`, `crypto_verify`, `crypto_random_token`, `random_pick`, `random_shuffle`, `random_coin`, `random_dice`, `youtube_info`, `youtube_download`, `stream_default_setup`, `stream_obs_info`, `stream_build_plan`, `stream_execute`, `speedtest_run`, `capture_screen`.
 
 Dialog plugin: `app.dialog().file().set_title().add_filter(name,&exts).pick_files(cb)` with `std::sync::mpsc::channel` + `rx.recv()`, `FilePath::into_path()`.
 
