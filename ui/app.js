@@ -9,9 +9,10 @@ import { applyPrefs, loadPrefs } from './preferences.js';
 import * as media from './pages/media.js';
 import * as image from './pages/image.js';
 import * as data from './pages/data.js';
+import * as devtools from './pages/devtools.js';
 import * as system from './pages/system.js';
 
-const PAGES = { home: renderHome, settings: renderPreferences, ...media, ...image, ...data, ...system };
+const PAGES = { home: renderHome, settings: renderPreferences, ...media, ...image, ...data, ...devtools, ...system };
 
 const tauri = window.__TAURI__;
 const core = tauri?.core;

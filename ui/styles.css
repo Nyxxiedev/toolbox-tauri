@@ -396,6 +396,8 @@ input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px;
 .pin-choice svg { width: 17px; height: 17px; color: var(--accent); flex: none; }
 .pin-choice span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
 .pin-choice b { font-size: 10px; font-weight: 650; color: var(--accent-2); }
+.python-output-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.python-output { min-height: 100px; max-height: 360px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 html[data-density="compact"] .tool-grid { gap: 8px; }
 html[data-density="compact"] .tool-card { padding: 10px; gap: 9px; }
@@ -427,3 +429,4 @@ html[data-theme="light"] .palette-overlay { background: rgba(35, 40, 50, .36); }
 
 @media (max-width: 900px) { .prefs-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 580px) { .prefs-controls { grid-template-columns: 1fr; } }
+@media (max-width: 740px) { .python-output-grid { grid-template-columns: 1fr; } }

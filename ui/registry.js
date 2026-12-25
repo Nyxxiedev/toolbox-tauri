@@ -21,6 +21,7 @@ export const ICON = {
   qr: S('<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17.5V21"/>'),
   units: S('<path d="M4 7h16v10H4z" opacity="0"/><path d="M3 16 16 3l5 5L8 21z"/><path d="m7.5 11.5 2 2M10.5 8.5l2 2M13.5 5.5l2 2"/>'),
   random: S('<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.3" cy="8.3" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.7" cy="15.7" r="1.3" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.7" cy="8.3" r="1.3" fill="currentColor" stroke="none"/><circle cx="8.3" cy="15.7" r="1.3" fill="currentColor" stroke="none"/>'),
+  python: S('<path d="M12 3c-4.5 0-4.6 2-4.6 2v3h5v1H6.5S3 8.6 3 13s3.1 4.5 3.1 4.5H8v-2.2s-.1-3.1 3.1-3.1h4.8s2.7 0 2.7-2.7V5.4S19 3 12 3Z"/><path d="M12 21c4.5 0 4.6-2 4.6-2v-3h-5v-1h5.9s3.5.4 3.5-4-3.1-4.5-3.1-4.5H16v2.2s.1 3.1-3.1 3.1H8.1s-2.7 0-2.7 2.7v4.1S5 21 12 21Z"/><circle cx="9.2" cy="5.4" r=".7" fill="currentColor" stroke="none"/><circle cx="14.8" cy="18.6" r=".7" fill="currentColor" stroke="none"/>'),
   stream: S('<rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="10.5" r="2.2"/><path d="M8 15a5.5 5.5 0 0 1 8 0M5.6 12.6a9 9 0 0 1 12.8 0" opacity=".8"/>'),
   colorpicker: S('<path d="M19.5 4.5a2.1 2.1 0 0 0-3 0L9 12l-1 4 4-1 7.5-7.5a2.1 2.1 0 0 0 0-3Z"/><path d="m6 17-2.5 2.5"/><path d="M13 8.5 15.5 11"/>'),
   speedtest: S('<path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="m12 13 4-4"/><circle cx="12" cy="13" r="1.3" fill="currentColor" stroke="none"/><path d="M4 20h16"/>'),
@@ -95,6 +96,11 @@ export const TOOLS = [
     id: 'texttools', title: 'Text Tools', group: 'Developer', tint: 'teal', icon: 'texttools',
     sub: 'Case transforms, sorting, de-duplication, find & replace and live text statistics.',
     keywords: 'text upper lower title sort unique dedupe replace count words characters',
+  },
+  {
+    id: 'python', title: 'Python Runner', group: 'Developer', tint: 'blue', icon: 'python',
+    sub: 'Run a local Python script with arguments and inspect its output and exit code.',
+    keywords: 'python script run execute interpreter stdout stderr terminal developer code',
   },
   {
     id: 'qr', title: 'QR Code Maker', group: 'Developer', tint: 'amber', icon: 'qr',

@@ -798,6 +798,76 @@ async fn text_ops() -> Vec<(String, String)> {
     texttools::text_ops()
 }
 
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct PythonRunResult {
+    interpreter: String,
+    exit_code: Option<i32>,
+    success: bool,
+    stdout: String,
+    stderr: String,
+}
+
+#[tauri::command]
+async fn run_python_file(
+    script_path: String,
+    args: Vec<String>,
+    working_dir: Option<String>,
+) -> CmdResult<PythonRunResult> {
+    let script = PathBuf::from(&script_path);
+    if !script.is_file() {
+        return Err("Choose an existing Python script file.".into());
+    }
+    if !script
+        .extension()
+        .map(|ext| ext.to_string_lossy().eq_ignore_ascii_case("py"))
+        .unwrap_or(false)
+    {
+        return Err("The selected file must use the .py extension.".into());
+    }
+    let cwd = working_dir
+        .filter(|value| !value.trim().is_empty())
+        .map(PathBuf::from)
+        .or_else(|| script.parent().map(Path::to_path_buf))
+        .unwrap_or_else(|| PathBuf::from("."));
+    if !cwd.is_dir() {
+        return Err(format!("Working directory does not exist: {}", cwd.display()));
+    }
+
+    let mut candidates: Vec<(String, Vec<String>)> = Vec::new();
+    if let Ok(path) = std::env::var("TOOLBOX_PYTHON") {
+        if !path.trim().is_empty() {
+            candidates.push((path, Vec::new()));
+        }
+    }
+    if cfg!(windows) {
+        candidates.push(("py".into(), vec!["-3".into()]));
+        candidates.push(("python".into(), Vec::new()));
+    } else {
+        candidates.push(("python3".into(), Vec::new()));
+        candidates.push(("python".into(), Vec::new()));
+    }
+
+    for (interpreter, prefix) in candidates {
+        let mut command = Command::new(&interpreter);
+        command.args(prefix).arg(&script).args(&args).current_dir(&cwd);
+        match command.output() {
+            Ok(output) => {
+                return Ok(PythonRunResult {
+                    interpreter,
+                    exit_code: output.status.code(),
+                    success: output.status.success(),
+                    stdout: String::from_utf8_lossy(&output.stdout).into_owned(),
+                    stderr: String::from_utf8_lossy(&output.stderr).into_owned(),
+                });
+            }
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => continue,
+            Err(error) => return Err(format!("Could not start Python: {error}")),
+        }
+    }
+    Err("Python was not found. Install Python 3, or set TOOLBOX_PYTHON to its executable path.".into())
+}
+
 #[tauri::command]
 async fn text_transform(text: String, op: String) -> CmdResult<String> {
     texttools::try_transform_text(&text, &op).map_err(err)
@@ -1109,6 +1179,7 @@ pub fn run() {
             archive_list,
             archive_extract,
             text_ops,
+            run_python_file,
             text_transform,
             text_replace,
             text_count,

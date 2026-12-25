@@ -17,6 +17,8 @@ npm run build                                      # produce installers in targe
 
 The npm scripts are shortcuts to the Tauri CLI; the interface is still plain HTML, CSS and JavaScript with no npm dependencies or frontend build step.
 
+GitHub Actions builds Windows MSI/NSIS installers and Linux `.deb`, `.rpm`, and AppImage packages on pushes and pull requests. Push a version tag such as `v0.2.0` to create a GitHub Release with all five package formats attached.
+
 ### Platform prerequisites (Tauri v2)
 
 - **Linux (Debian/Ubuntu)**
@@ -48,7 +50,7 @@ Lookup order for `ffmpeg`/`ffprobe`/`yt-dlp`: `TOOLBOX_FFMPEG`, `TOOLBOX_FFPROBE
 | --- | --- |
 | **Create** | File Conversion (images, audio, video, documents → PDF/HTML, data files), YouTube → MP4/MP3, GIF Maker (images or video), Voice Changer (pitch/echo/robot), Audio Clean-up (noise reduction + loudness normalising) |
 | **Files** | Bulk Rename (plan + apply, conflict detection), Archive Manager (zip / tar / tar.gz create, list, extract), Background Remover (colour-distance cut-out with feathering), Palette Extractor, Colour Picker (image sampling + screen capture) |
-| **Developer** | Text Tools (14 transforms, find & replace, live counts), Unit Converter (length, mass, temperature, data, speed, time), Passwords & Hashes (passwords, passphrases, SHA/MD5/BLAKE2/BLAKE3 hashes, checksum verify), Cryptography (AES-256-GCM text/file encryption, Ed25519 keys & signatures, random tokens), Random Picker (pick, shuffle, coin, dice), QR Code Maker |
+| **Developer** | Text Tools (14 transforms, find & replace, live counts), Python Runner (run a local `.py` script with arguments and captured output), Unit Converter (length, mass, temperature, data, speed, time), Passwords & Hashes (passwords, passphrases, SHA/MD5/BLAKE2/BLAKE3 hashes, checksum verify), Cryptography (AES-256-GCM text/file encryption, Ed25519 keys & signatures, random tokens), Random Picker (pick, shuffle, coin, dice), QR Code Maker |
 | **System** | Stream Setup (OBS profiles/scenes, scripts, extra apps, launch plan), Speed Test (Cloudflare), Image Effects (CRT, VHS, glitch, pixelate, palettes, presets) |
 
 ### Image Effects
@@ -99,6 +101,7 @@ To add a tool: add an entry to `ui/registry.js`, write its `render<id>(root, ctx
 - **PDF output** is intentionally minimal (Base-14 Helvetica, text and simple headings/lists). It is not a full HTML/CSS renderer.
 - **GIF from images** uses Rust's image encoder rather than Pillow's exact palette/dither, so frames can differ slightly from the Python version.
 - **Encrypted files** use the `.tbx` format (`TBXE1` magic, Argon2id-derived key, chunked AES-256-GCM). Wrong passwords and tampered/truncated files are rejected.
+- **Python Runner** executes the selected local script directly without a shell. It uses `python3`/`python` on Linux and macOS, or `py -3`/`python` on Windows. Set `TOOLBOX_PYTHON` to select a specific interpreter.
 
 ## Verifying
 
